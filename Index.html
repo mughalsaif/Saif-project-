@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saif Ali — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF1F5;
+    --paper-line:#D7DEE7;
+    --ink:#14213D;
+    --ink-soft:#4A5670;
+    --amber:#E8A33D;
+    --teal:#1E7A6B;
+    --white:#FBFCFD;
+    --card-border:#D3DAE4;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  .display{ font-family:'Space Grotesk', sans-serif; }
+
+  a{color:inherit; text-decoration:none;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(238,241,245,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--paper-line);
+  }
+  .nav-name{ font-weight:600; font-size:0.95rem; letter-spacing:0.02em; }
+  .nav-links{ display:flex; gap:28px; font-size:0.85rem; }
+  .nav-links a{ color:var(--ink-soft); position:relative; }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-links a:focus-visible, a:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+
+  /* HERO */
+  .hero{
+    display:grid; grid-template-columns: 1.15fr 0.85fr; gap:40px;
+    padding:9vh 6vw 10vh;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    color:var(--teal); background:var(--white);
+    border:1px solid var(--card-border);
+    padding:4px 10px; border-radius:3px;
+    margin-bottom:22px; letter-spacing:0.03em;
+  }
+  .eyebrow::before{ content:"■"; font-size:0.6rem; color:var(--amber); }
+  h1{
+    font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+    line-height:1.08; font-weight:600; letter-spacing:-0.01em;
+    max-width:14ch;
+  }
+  h1 .hl{ color:var(--teal); }
+  .hero p.sub{
+    margin-top:22px; font-size:1.05rem; color:var(--ink-soft);
+    max-width:46ch; line-height:1.6;
+  }
+  .hero-ctas{ margin-top:34px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-size:0.9rem; font-weight:500; padding:12px 22px; border-radius:4px;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--white); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 6px 16px rgba(20,33,61,0.25); }
+  .btn-ghost{ border:1px solid var(--card-border); background:var(--white); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* HERO CHART CARD */
+  .chart-card{
+    background:var(--white); border:1px solid var(--card-border); border-radius:8px;
+    padding:24px 24px 18px; box-shadow:0 10px 30px rgba(20,33,61,0.06);
+  }
+  .chart-card .cc-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ink-soft);
+    border-bottom:1px solid var(--paper-line); padding-bottom:10px; margin-bottom:18px;
+  }
+  .bars{ display:flex; align-items:flex-end; gap:18px; height:160px; }
+  .bar-col{ flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;}
+  .bar{
+    width:100%; max-width:34px; background:linear-gradient(180deg, var(--teal), #164f45);
+    border-radius:3px 3px 0 0; height:0;
+    transition:height 1.1s cubic-bezier(.16,1,.3,1);
+  }
+  .bar-col:nth-child(2) .bar{ background:linear-gradient(180deg, var(--amber), #b97b1f); }
+  .bar-label{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color:var(--ink-soft); text-align:center; }
+  .bar-val{ font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--ink); font-weight:600; }
+
+  /* SECTIONS */
+  section{ padding:8vh 6vw; }
+  .section-head{ margin-bottom:44px; }
+  .section-head .eyebrow{ margin-bottom:14px; }
+  .section-head h2{ font-size:clamp(1.6rem,2.6vw,2.1rem); font-weight:600; }
+
+  /* SKILLS TABLE */
+  .skills-table{
+    width:100%; border-collapse:collapse; background:var(--white);
+    border:1px solid var(--card-border); border-radius:8px; overflow:hidden;
+  }
+  .skills-table tr{ border-bottom:1px solid var(--paper-line); }
+  .skills-table tr:last-child{ border-bottom:none; }
+  .skills-table td{ padding:18px 22px; vertical-align:top; }
+  .skills-table td.cell-ref{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--teal);
+    width:70px; border-right:1px solid var(--paper-line); background:#F5F7FA;
+  }
+  .skills-table td.cat{ font-weight:600; width:190px; color:var(--ink); }
+  .skills-table td.vals{ color:var(--ink-soft); font-size:0.95rem; }
+  .skills-table td.vals span{
+    display:inline-block; margin:2px 6px 2px 0; padding:3px 10px;
+    background:#EFF3F1; border:1px solid #DCE6E2; border-radius:20px; font-size:0.82rem; color:var(--ink);
+  }
+
+  /* PROJECTS */
+  .projects{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  .project-card{
+    background:var(--white); border:1px solid var(--card-border); border-radius:8px;
+    padding:28px; display:flex; flex-direction:column; gap:16px;
+  }
+  .project-card .p-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .project-card h3{ font-family:'Space Grotesk',sans-serif; font-size:1.2rem; font-weight:600; }
+  .p-tag{ font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--teal); background:#EFF6F4; border:1px solid #CDE4DE; padding:4px 10px; border-radius:3px; white-space:nowrap;}
+  .project-card ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .project-card li{ font-size:0.92rem; color:var(--ink-soft); line-height:1.5; padding-left:16px; position:relative; }
+  .project-card li::before{ content:"▸"; position:absolute; left:0; color:var(--amber); }
+  .p-links{ margin-top:auto; display:flex; gap:16px; padding-top:6px; border-top:1px solid var(--paper-line); }
+  .p-links a{ font-size:0.82rem; font-weight:500; color:var(--ink); display:flex; align-items:center; gap:6px; }
+  .p-links a:hover{ color:var(--teal); }
+
+  /* EDUCATION */
+  .edu-row{
+    display:grid; grid-template-columns:110px 1fr auto; gap:20px; align-items:baseline;
+    padding:18px 0; border-bottom:1px solid var(--paper-line);
+  }
+  .edu-row:last-child{ border-bottom:none; }
+  .edu-row .yr{ font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--teal); }
+  .edu-row .deg{ font-weight:600; }
+  .edu-row .sch{ color:var(--ink-soft); font-size:0.88rem; margin-top:2px; }
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--ink); color:var(--white); border-radius:10px;
+    padding:60px 6vw; display:grid; grid-template-columns:1.2fr 1fr; gap:30px; align-items:center;
+  }
+  .contact-box h2{ font-family:'Space Grotesk',sans-serif; font-size:clamp(1.6rem,3vw,2.3rem); font-weight:600; max-width:16ch;}
+  .contact-box p{ color:#B9C2D6; margin-top:14px; max-width:42ch; line-height:1.6;}
+  .contact-list{ display:flex; flex-direction:column; gap:14px; font-family:'IBM Plex Mono', monospace; font-size:0.88rem; }
+  .contact-list a{ display:flex; gap:10px; align-items:center; color:#E7ECF5; }
+  .contact-list a:hover{ color:var(--amber); }
+  .contact-list .k{ color:#7F8CAA; width:70px; display:inline-block; }
+
+  footer{ text-align:center; padding:30px; font-size:0.78rem; color:var(--ink-soft); font-family:'IBM Plex Mono', monospace; }
+
+  @media (max-width: 860px){
+    .hero{ grid-template-columns:1fr; padding-top:6vh; }
+    .projects{ grid-template-columns:1fr; }
+    .contact-box{ grid-template-columns:1fr; padding:40px 6vw; }
+    .skills-table td.cat{ width:auto; }
+    .nav-links{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name mono">SAIF_ALI<span style="color:var(--amber)">.xlsx</span></div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">CELL A1 — PROFILE</div>
+    <h1 class="display">Turning raw data into <span class="hl">decisions</span> that hold up.</h1>
+    <p class="sub">Computer Science student (PMAS Arid Agriculture University, Rawalpindi) focused on statistical modeling, database design, and dashboarding — looking for a Data Analyst internship where messy datasets are the fun part.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#projects">View Projects →</a>
+      <a class="btn btn-ghost" href="mailto:mughalsaif98765@gmail.com">Download Résumé</a>
+    </div>
+  </div>
+
+  <div class="chart-card" id="chartCard">
+    <div class="cc-head">
+      <span>SKILL_PROFICIENCY.csv</span>
+      <span>n = 4</span>
+    </div>
+    <div class="bars">
+      <div class="bar-col"><span class="bar-val" data-final="88">0%</span><div class="bar" data-height="88%"></div><span class="bar-label">SQL</span></div>
+      <div class="bar-col"><span class="bar-val" data-final="85">0%</span><div class="bar" data-height="85%"></div><span class="bar-label">Power BI</span></div>
+      <div class="bar-col"><span class="bar-val" data-final="80">0%</span><div class="bar" data-height="80%"></div><span class="bar-label">Excel</span></div>
+      <div class="bar-col"><span class="bar-val" data-final="70">0%</span><div class="bar" data-height="70%"></div><span class="bar-label">Python</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <div class="eyebrow">CELL B4 — TECHNICAL SKILLS</div>
+    <h2 class="display">What's in the toolkit</h2>
+  </div>
+  <table class="skills-table">
+    <tr>
+      <td class="cell-ref">B4</td>
+      <td class="cat">Programming</td>
+      <td class="vals"><span>Python</span><span>Pandas</span><span>NumPy</span><span>SQL</span></td>
+    </tr>
+    <tr>
+      <td class="cell-ref">B5</td>
+      <td class="cat">BI & Data Tools</td>
+      <td class="vals"><span>Power BI</span><span>MS Excel (Advanced)</span><span>Power Query</span></td>
+    </tr>
+    <tr>
+      <td class="cell-ref">B6</td>
+      <td class="cat">Databases</td>
+      <td class="vals"><span>RDBMS</span><span>MySQL</span><span>SQL Server</span></td>
+    </tr>
+    <tr>
+      <td class="cell-ref">B7</td>
+      <td class="cat">Competencies</td>
+      <td class="vals"><span>Data Cleaning</span><span>Statistical Modeling</span><span>Digital Transformation</span><span>Org. Efficiency</span></td>
+    </tr>
+  </table>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <div class="eyebrow">CELL C7 — KEY PROJECTS</div>
+    <h2 class="display">Recent work</h2>
+  </div>
+  <div class="projects">
+    <div class="project-card">
+      <div class="p-top">
+        <h3 class="display">Interactive Sales Performance Dashboard</h3>
+        <span class="p-tag">Power BI · Excel</span>
+      </div>
+      <ul>
+        <li>Built a dynamic Power BI dashboard tracking KPIs and visualizing regional sales trends.</li>
+        <li>Cleaned and structured raw datasets with Excel and Power Query for data integrity.</li>
+        <li>Designed interactive visuals for non-technical stakeholders to read at a glance.</li>
+      </ul>
+      <div class="p-links">
+        <a href="#" title="Update with your live dashboard link">▸ View dashboard</a>
+        <a href="https://github.com/saifali" target="_blank" rel="noopener">▸ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="p-top">
+        <h3 class="display">Relational Database & Query Optimization</h3>
+        <span class="p-tag">SQL · DBMS</span>
+      </div>
+      <ul>
+        <li>Designed a relational database schema from scratch using DBMS best practices.</li>
+        <li>Wrote complex queries with joins, subqueries, and aggregations for business metrics.</li>
+        <li>Documented schemas and optimized query runtime for retrieval efficiency.</li>
+      </ul>
+      <div class="p-links">
+        <a href="https://github.com/saifali" target="_blank" rel="noopener">▸ GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head">
+    <div class="eyebrow">CELL D2 — EDUCATION</div>
+    <h2 class="display">Academic record</h2>
+  </div>
+  <div>
+    <div class="edu-row">
+      <span class="yr mono">2022–2026</span>
+      <div><div class="deg">B.S. in Computer Science</div><div class="sch">PMAS Arid Agriculture University, Rawalpindi</div></div>
+    </div>
+    <div class="edu-row">
+      <span class="yr mono">2020–2022</span>
+      <div><div class="deg">F.S.C. Pre-Engineering</div><div class="sch">Punjab Board</div></div>
+    </div>
+    <div class="edu-row">
+      <span class="yr mono">2018–2020</span>
+      <div><div class="deg">SSC (Science Group)</div><div class="sch">Rawalpindi Board</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box">
+    <div>
+      <h2>Let's talk about your next dataset.</h2>
+      <p>Open to Data Analyst internships in Rawalpindi and Islamabad. Reach out directly — I usually reply within a day.</p>
+    </div>
+    <div class="contact-list">
+      <a href="mailto:mughalsaif98765@gmail.com"><span class="k">EMAIL</span> mughalsaif98765@gmail.com</a>
+      <a href="tel:+923255765787"><span class="k">PHONE</span> +92 325 5765787</a>
+      <a href="https://github.com/saifali" target="_blank" rel="noopener"><span class="k">GITHUB</span> github.com/saifali</a>
+      <a href="https://linkedin.com/in/saifali" target="_blank" rel="noopener"><span class="k">LINKEDIN</span> linkedin.com/in/saifali</a>
+      <a href="#"><span class="k">LOCATION</span> Rawalpindi, Pakistan</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Saif Ali — built row by row.</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        document.querySelectorAll('.bar').forEach(bar => {
+          bar.style.height = bar.dataset.height;
+        });
+        document.querySelectorAll('.bar-val').forEach(val => {
+          const final = parseInt(val.dataset.final);
+          let cur = 0;
+          const step = Math.max(1, Math.round(final/40));
+          const t = setInterval(() => {
+            cur += step;
+            if(cur >= final){ cur = final; clearInterval(t); }
+            val.textContent = cur + '%';
+          }, 25);
+        });
+        io.disconnect();
+      }
+    });
+  }, {threshold:0.3});
+  io.observe(document.getElementById('chartCard'));
+</script>
+
+</body>
+</html>
